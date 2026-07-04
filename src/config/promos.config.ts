@@ -13,7 +13,7 @@ export type PromoPlacement =
   | "global-footer"
   | "sidebar"
   | "modal"
-  | "toast-bl";
+  | "toast-br";
 
 export interface PromoSlot {
   id: string;
@@ -53,10 +53,10 @@ export const promoSlots: PromoSlot[] = [
     template: "horizontal-banner",
     placement: "global-top",
     content: {
-      headline: "Want To Multiply Your Results?",
+      headline: "Want To Scale Your SEO Income?",
       body: [
-        "Your core product is powerful — unlock advanced training to scale further.",
-        "This training is free for all members. Tap the button below to learn more.",
+        "RankForge AI helps you write articles — unlock advanced training to scale traffic to $1,000+ per day.",
+        "This training is free for all members. Tap the button below to watch.",
       ],
       ctaLabel: "Click Here To Learn How",
       ctaUrl: trainingContent.externalTrainingUrl,
@@ -74,16 +74,11 @@ export const promoSlots: PromoSlot[] = [
       ctaLabel: "Contact Support",
       ctaUrl: support.contactUrl,
       icon: "Headphones",
-      stats: [
-        { icon: "clock", text: "Avg response:", highlight: "under 2 hours" },
-        { icon: "star", text: "4.9/5 support rating" },
-        { icon: "shield", text: "98% satisfaction rate" },
-      ],
     },
   },
   {
     id: "sidebar-promo-1",
-    enabled: true,
+    enabled: false,
     template: "sidebar-card",
     placement: "sidebar",
     content: {
@@ -94,7 +89,7 @@ export const promoSlots: PromoSlot[] = [
   },
   {
     id: "sidebar-promo-2",
-    enabled: true,
+    enabled: false,
     template: "sidebar-card",
     placement: "sidebar",
     content: {
@@ -105,7 +100,7 @@ export const promoSlots: PromoSlot[] = [
   },
   {
     id: "sidebar-promo-3",
-    enabled: true,
+    enabled: false,
     template: "sidebar-card",
     placement: "sidebar",
     content: {
@@ -153,7 +148,7 @@ export const promoSlots: PromoSlot[] = [
     id: "toast-withdraw",
     enabled: false,
     template: "toast",
-    placement: "toast-bl",
+    placement: "toast-br",
     content: {
       headline: "Withdrawal Available",
       toastAmount: "$0.00",
@@ -169,9 +164,9 @@ export const promoSlots: PromoSlot[] = [
   },
   {
     id: "toast-social",
-    enabled: false,
+    enabled: true,
     template: "toast",
-    placement: "toast-bl",
+    placement: "toast-br",
     content: {
       headline: "Member Activity",
       toastMessage: "just earned",

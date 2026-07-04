@@ -2,6 +2,7 @@ import { isFeatureEnabled, type FeatureId } from "@/config/features.config";
 import {
   homeNav,
   workflowSteps,
+  articleWorkflowSteps,
   coreResourceNav,
   resourceNav,
   upgradeNav,
@@ -13,6 +14,9 @@ function filterNav(items: NavItem[]): NavItem[] {
 }
 
 export function getVisibleWorkflowSteps(): NavItem[] {
+  if (isFeatureEnabled("article-wizard")) {
+    return filterNav(articleWorkflowSteps);
+  }
   return filterNav(workflowSteps);
 }
 
@@ -47,4 +51,21 @@ export function getWorkflowProgress(
   if (pathname === "/analysis" || hasAnalysis) return 2;
   if (pathname === "/search" || hasVariations) return 1;
   return 0;
+}
+
+export function getArticleWorkflowProgress(
+  pathname: string,
+  hasDraft: boolean,
+  hasImages: boolean,
+  isPublished: boolean
+): number {
+  if (isPublished || pathname === "/saved") return 4;
+  if (pathname === "/publish" || hasImages) return 3;
+  if (pathname === "/images" || hasDraft) return 2;
+  if (pathname === "/create") return 1;
+  return hasDraft ? 2 : 0;
+}
+
+export function isArticleWorkflowEnabled(): boolean {
+  return isFeatureEnabled("article-wizard");
 }

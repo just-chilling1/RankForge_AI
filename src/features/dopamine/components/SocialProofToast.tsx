@@ -41,7 +41,7 @@ export function SocialProofToast({ paused = false }: { paused?: boolean }) {
       idx += 1;
       const min = baseSlot.behavior?.intervalMinMs ?? socialProof.toast.intervalMinMs;
       const max = baseSlot.behavior?.intervalMaxMs ?? socialProof.toast.intervalMaxMs;
-      const visibleMs = 4000;
+      const visibleMs = 3000;
       timer = setTimeout(() => {
         setActive(null);
         setTimeout(cycle, min + Math.random() * (max - min));

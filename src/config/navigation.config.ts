@@ -11,7 +11,14 @@ export type NavIconName =
   | "Scan"
   | "Sparkles"
   | "Rocket"
-  | "Headphones";
+  | "Headphones"
+  | "FileText"
+  | "Image"
+  | "Globe"
+  | "FolderOpen"
+  | "Calendar"
+  | "Infinity"
+  | "Copy";
 
 export interface NavItem {
   path: string;
@@ -20,7 +27,7 @@ export interface NavItem {
   feature?: FeatureId;
   /** Workflow step index (1-4) for progress bar; omit for non-workflow items */
   workflowStep?: number;
-  /** Requires prior workflow steps to be complete (core-workflow only) */
+  /** Requires prior workflow steps to be complete */
   requiresWorkflowStep?: number;
 }
 
@@ -37,6 +44,14 @@ export const workflowSteps: NavItem[] = [
   { path: "/replies", label: "Step 4: Create Replies", icon: "MessageSquare", feature: "core-workflow", workflowStep: 4, requiresWorkflowStep: 3 },
 ];
 
+/** SEO article workflow — RankForge AI */
+export const articleWorkflowSteps: NavItem[] = [
+  { path: "/create", label: "Step 1: Write Article", icon: "FileText", feature: "article-wizard", workflowStep: 1 },
+  { path: "/images", label: "Step 2: Add Images", icon: "Image", feature: "article-images", workflowStep: 2, requiresWorkflowStep: 1 },
+  { path: "/publish", label: "Step 3: Publish", icon: "Globe", feature: "article-publish", workflowStep: 3, requiresWorkflowStep: 2 },
+  { path: "/saved", label: "My Articles", icon: "FolderOpen", feature: "portfolio" },
+];
+
 /** Core sidebar resources — training is feature-gated; support is always on */
 export const coreResourceNav: NavItem[] = [
   { path: "/training", label: "Training", icon: "GraduationCap", feature: "training" },
@@ -51,6 +66,9 @@ export const upgradeNav: NavItem[] = [
   { path: "/dfy", label: "Done-For-You", icon: "Scan", feature: "premium-dfy" },
   { path: "/instant", label: "Instant Income", icon: "Sparkles", feature: "premium-instant" },
   { path: "/autopilot", label: "Automated Profits", icon: "Rocket", feature: "premium-autopilot" },
+  { path: "/10x", label: "10X Posts", icon: "Copy", feature: "premium-10x" },
+  { path: "/infinite", label: "Infinite Articles", icon: "Infinity", feature: "premium-infinite" },
+  { path: "/automation", label: "Publish Calendar", icon: "Calendar", feature: "premium-automation" },
 ];
 
 export const premiumSectionLabel = "Premium Features";

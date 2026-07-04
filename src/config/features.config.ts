@@ -69,8 +69,22 @@ export const FEATURE_CATALOG: FeatureMeta[] = [
   { id: "protector", tier: "premium", description: "Account security score and verification trust UI.", guide: "protector" },
 ];
 
-/** Skeleton ships with training only. Enable modules per product. */
-export const enabledFeatures: FeatureId[] = ["training"];
+/** RankForge AI — SEO content affiliate product (contentSiteFeatures preset) */
+export const enabledFeatures: FeatureId[] = [
+  "training",
+  "article-wizard",
+  "article-images",
+  "article-publish",
+  "portfolio",
+  "dopamine",
+  "scale-upsell",
+  "premium-dfy",
+  "premium-instant",
+  "premium-autopilot",
+  "premium-10x",
+  "premium-infinite",
+  "premium-automation",
+];
 
 export function isFeatureEnabled(id: FeatureId): boolean {
   return enabledFeatures.includes(id);

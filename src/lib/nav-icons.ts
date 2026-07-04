@@ -12,6 +12,13 @@ import {
   Target,
   Smartphone,
   Headphones,
+  FileText,
+  Image,
+  Globe,
+  FolderOpen,
+  Calendar,
+  Infinity,
+  Copy,
   type LucideIcon,
 } from "lucide-react";
 import type { NavIconName } from "@/config/navigation.config";
@@ -30,6 +37,13 @@ const ICON_MAP: Record<NavIconName | "Target" | "Smartphone" | "Headphones", Luc
   Target,
   Smartphone,
   Headphones,
+  FileText,
+  Image,
+  Globe,
+  FolderOpen,
+  Calendar,
+  Infinity,
+  Copy,
 };
 
 export function getNavIcon(name: string): LucideIcon {

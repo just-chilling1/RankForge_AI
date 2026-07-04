@@ -11,6 +11,7 @@ import {
   GlobalFooterPromo,
   PromoOrchestrator,
 } from "./PromoOrchestrator";
+import { homeNav } from "@/config/navigation.config";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -41,6 +42,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   if (isAuthPage) {
     return <>{children}</>;
   }
+
+  const isHomePage = pathname === homeNav.path;
 
   return (
     <div className="flex h-[100dvh] overflow-hidden w-full bg-page">
@@ -73,11 +76,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
         <main className="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth relative">
           <div className="px-4 sm:px-6 md:px-10 lg:px-12 pt-4 sm:pt-6 lg:pt-10 pb-10 sm:pb-12 lg:pb-16 max-w-7xl mx-auto min-h-full flex flex-col w-full">
-            <GlobalTopPromo />
+            {isHomePage && <GlobalTopPromo />}
             {children}
-            <div className="mt-auto pt-10 sm:pt-16">
-              <GlobalFooterPromo />
-            </div>
+            {isHomePage && (
+              <div className="mt-auto pt-10 sm:pt-16">
+                <GlobalFooterPromo />
+              </div>
+            )}
           </div>
         </main>
       </div>

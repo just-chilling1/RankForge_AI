@@ -8,7 +8,7 @@ import { PromoSlotRenderer } from "@/components/layout/PromoSlotRenderer";
 const SLOT_ID = "toast-withdraw";
 
 /**
- * Reference: bottom-left withdraw / payout toast (high-priority promo).
+ * Reference: bottom-right withdraw / payout toast (high-priority promo).
  *
  * Default path: enable `toast-withdraw` in promos.config.ts — PromoOrchestrator schedules it.
  * Use this component for a standalone mount or as a template for custom toast styling.

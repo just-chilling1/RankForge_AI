@@ -2,6 +2,7 @@
 
 import { isFeatureEnabled } from "@/config/features.config";
 import { CoreWorkflowProvider } from "@/features/core-workflow/CoreWorkflowProvider";
+import { ArticleWorkflowRootProvider } from "@/features/article-workflow/ArticleWorkflowProvider";
 import { BrandStyleProvider } from "./BrandStyleProvider";
 import { Shell } from "./Shell";
 
@@ -14,6 +15,10 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   if (isFeatureEnabled("core-workflow")) {
     return <CoreWorkflowProvider>{content}</CoreWorkflowProvider>;
+  }
+
+  if (isFeatureEnabled("article-wizard")) {
+    return <ArticleWorkflowRootProvider>{content}</ArticleWorkflowRootProvider>;
   }
 
   return content;

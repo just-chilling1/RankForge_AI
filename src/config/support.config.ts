@@ -1,7 +1,7 @@
 export const support = {
-  email: "support@example.com",
+  email: "support@rankforgeaccess.com",
   /** mailto: or https:// helpdesk / ticketing URL */
-  contactUrl: "mailto:support@example.com",
+  contactUrl: "mailto:support@rankforgeaccess.com",
   helpCenterUrl: "",
   headline: "Need Help?",
   pageTitle: "Support",

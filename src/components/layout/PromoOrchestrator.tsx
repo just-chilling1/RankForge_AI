@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { getPromosByPlacement, type PromoSlot } from "@/config/promos.config";
 import { socialProof } from "@/config/social-proof.config";
+import { isFeatureEnabled } from "@/config/features.config";
 import { PromoSlotRenderer } from "./PromoSlotRenderer";
 
 interface ActiveToast {
@@ -11,15 +12,36 @@ interface ActiveToast {
   id: string;
 }
 
+const TOAST_VISIBLE_MS = 3000;
+
 export function PromoOrchestrator() {
   const [modalSlot, setModalSlot] = useState<PromoSlot | null>(null);
   const [activeToast, setActiveToast] = useState<ActiveToast | null>(null);
   const [withdrawVisible, setWithdrawVisible] = useState(false);
 
-  const modalSlots = getPromosByPlacement("modal");
-  const toastSlots = getPromosByPlacement("toast-bl").sort(
-    (a, b) => (b.behavior?.priority ?? 0) - (a.behavior?.priority ?? 0)
+  const dopamineOn = isFeatureEnabled("dopamine");
+  const modalSlots = useMemo(() => getPromosByPlacement("modal"), []);
+  const toastSlots = useMemo(
+    () =>
+      getPromosByPlacement("toast-br").sort(
+        (a, b) => (b.behavior?.priority ?? 0) - (a.behavior?.priority ?? 0)
+      ),
+    []
   );
+  const scheduleSocialNextRef = useRef<(() => void) | null>(null);
+
+  const dismissToast = (slotId: string) => {
+    setActiveToast(null);
+    if (slotId === "toast-withdraw") setWithdrawVisible(false);
+    if (slotId === "toast-social") scheduleSocialNextRef.current?.();
+  };
+
+  useEffect(() => {
+    if (!dopamineOn || !activeToast) return;
+    const slotId = activeToast.slot.id;
+    const timer = setTimeout(() => dismissToast(slotId), TOAST_VISIBLE_MS);
+    return () => clearTimeout(timer);
+  }, [dopamineOn, activeToast?.id, activeToast?.slot.id]);
 
   useEffect(() => {
     for (const slot of modalSlots) {
@@ -35,6 +57,8 @@ export function PromoOrchestrator() {
   }, [modalSlots]);
 
   useEffect(() => {
+    if (!dopamineOn) return;
+
     const withdrawSlot = toastSlots.find((s) => s.id === "toast-withdraw");
     if (!withdrawSlot) return;
     const key = withdrawSlot.behavior?.sessionKey;
@@ -45,10 +69,11 @@ export function PromoOrchestrator() {
       setWithdrawVisible(true);
     }, withdrawSlot.behavior?.delayMs ?? 2500);
     return () => clearTimeout(timer);
-  }, [toastSlots]);
+  }, [dopamineOn, toastSlots]);
 
   useEffect(() => {
-    if (withdrawVisible) return;
+    if (!dopamineOn || withdrawVisible) return;
+
     const socialSlot = toastSlots.find((s) => s.id === "toast-social");
     if (!socialSlot || !socialProof.enabled) return;
 
@@ -56,36 +81,42 @@ export function PromoOrchestrator() {
     if (messages.length === 0) return;
 
     let idx = 0;
-    const showNext = () => {
+    let showTimer: ReturnType<typeof setTimeout>;
+
+    const scheduleNext = () => {
+      const min = socialSlot.behavior?.intervalMinMs ?? socialProof.toast.intervalMinMs;
+      const max = socialSlot.behavior?.intervalMaxMs ?? socialProof.toast.intervalMaxMs;
+      const gap = min + Math.random() * (max - min);
+      showTimer = setTimeout(showToast, gap);
+    };
+
+    const showToast = () => {
       const msg = messages[idx % messages.length];
       setActiveToast({
         slot: {
           ...socialSlot,
           content: {
             ...socialSlot.content,
-            headline: `${msg.name} ${msg.action}`,
+            headline: msg.name,
+            toastMessage: msg.action,
             toastAmount: msg.amount,
           },
         },
         id: `${socialSlot.id}-${idx}`,
       });
       idx += 1;
-      const min = socialSlot.behavior?.intervalMinMs ?? 15000;
-      const max = socialSlot.behavior?.intervalMaxMs ?? 25000;
-      return min + Math.random() * (max - min);
     };
 
-    let timer: ReturnType<typeof setTimeout>;
-    const schedule = () => {
-      const delay = showNext();
-      timer = setTimeout(() => {
-        setActiveToast(null);
-        setTimeout(schedule, delay);
-      }, delay);
+    scheduleSocialNextRef.current = scheduleNext;
+
+    const initialDelay = socialSlot.behavior?.delayMs ?? 3000;
+    showTimer = setTimeout(showToast, initialDelay);
+
+    return () => {
+      clearTimeout(showTimer);
+      scheduleSocialNextRef.current = null;
     };
-    schedule();
-    return () => clearTimeout(timer);
-  }, [withdrawVisible, toastSlots]);
+  }, [dopamineOn, withdrawVisible, toastSlots]);
 
   return (
     <>
@@ -95,14 +126,11 @@ export function PromoOrchestrator() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {activeToast && (
+        {dopamineOn && activeToast && (
           <PromoSlotRenderer
             key={activeToast.id}
             slot={activeToast.slot}
-            onClose={() => {
-              setActiveToast(null);
-              if (activeToast.slot.id === "toast-withdraw") setWithdrawVisible(false);
-            }}
+            onClose={() => dismissToast(activeToast.slot.id)}
           />
         )}
       </AnimatePresence>
@@ -120,6 +148,16 @@ export function GlobalFooterPromo() {
   const slots = getPromosByPlacement("global-footer");
   if (slots.length === 0) return null;
   return <PromoSlotRenderer slot={slots[0]} />;
+}
+
+export function SidebarSupportPromo() {
+  const slots = getPromosByPlacement("global-footer");
+  if (slots.length === 0) return null;
+  return (
+    <div className="mx-0.5 mb-3">
+      <PromoSlotRenderer slot={slots[0]} compact />
+    </div>
+  );
 }
 
 export function SidebarPromos() {

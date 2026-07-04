@@ -2,19 +2,19 @@ import { brand } from "./brand.config";
 
 export const trainingContent = {
   pageTitle: "Training",
-  pageSubtitle: `Video guides, walkthroughs, and FAQ for ${brand.productName} — populate before launch`,
-  /** Used by global-top banner, sidebar promos, and modal-training */
-  externalTrainingUrl: "https://example.com/training",
+  pageSubtitle: `Learn how to rank articles and earn with ${brand.productName}`,
+  /** Scale training — update before go-live */
+  externalTrainingUrl: "https://example.com/rankforge-scale-training",
   videos: [
     {
       id: "",
-      title: "Video 1 title",
-      description: "Add Vimeo ID and copy in training.config.ts",
+      title: "Getting Started with RankForge AI",
+      description: "How to write your first SEO article in under 10 minutes.",
     },
     {
       id: "",
-      title: "Video 2 title",
-      description: "Add Vimeo ID and copy in training.config.ts (optional)",
+      title: "Publishing & Affiliate Links",
+      description: "Add images, SEO meta, and export HTML for your blog.",
     },
   ],
 } as const;
